@@ -1,14 +1,18 @@
-import os
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from database import engine
+import models
+from routers import tasks, auth, history, calendar
 
-from flask import Flask
+models.Base.metadata.create_all(bind=engine)
 
-app = Flask(__name__)
+app = FastAPI()
 
-@app.route("/")
-def hello_world():
-  """Example Hello World route."""
-  name = os.environ.get("NAME", "World")
-  return f"Hello {name}!"
+app.include_router(tasks.router)
+app.include_router(auth.router)
+app.include_router(history.router, prefix="/history")
+app.include_router(calendar.router, prefix="/calendar")
 
-if __name__ == "__main__":
-  app.run(debug=True, host="0.0.0.0", port=int(os.environ.get("PORT", 3000)))
+@app.get("/")
+def read_root():
+    return FileResponse("templates/index.html")

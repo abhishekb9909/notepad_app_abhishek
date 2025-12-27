@@ -1,5 +1,12 @@
-pip
-autopep8
-Flask==3.0.3
-gunicorn==22.0.0
-Werkzeug==3.0.6
+fastapi
+sqlalchemy
+passlib
+python-jose
+psycopg2-binary
+fastapi[all]
+transformers
+torch
+python-dotenv
+uvicorn
+streamlit
+requests
